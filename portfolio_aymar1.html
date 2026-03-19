@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aymar Nounawon — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f1f3d;
+    --gold: #c9a84c;
+    --cream: #f7f4ef;
+    --slate: #4a5568;
+    --light: #e8e3da;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 3rem;
+    background: rgba(15, 31, 61, 0.95);
+    backdrop-filter: blur(10px);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--light);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 0 3rem;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -20%; right: -10%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -10%; left: 20%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero-content {
+    max-width: 900px;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 1s ease both;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 span { color: var(--gold); }
+
+  .hero-desc {
+    font-size: 1.1rem;
+    color: rgba(232, 227, 218, 0.8);
+    line-height: 1.8;
+    max-width: 650px;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    padding: 0.9rem 2rem;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover {
+    background: var(--white);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    border: 1.5px solid rgba(232,227,218,0.4);
+    color: var(--light);
+    padding: 0.9rem 2rem;
+    font-weight: 500;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(232,227,218,0.4);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+
+  .hero-scroll::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 40px;
+    background: var(--gold);
+    opacity: 0.5;
+  }
+
+  /* SECTION BASE */
+  section { padding: 6rem 3rem; }
+
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .section-divider {
+    width: 50px;
+    height: 3px;
+    background: var(--gold);
+    margin-bottom: 3rem;
+  }
+
+  /* PROFIL */
+  #profil {
+    background: var(--white);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .profil-text p {
+    color: var(--slate);
+    line-height: 1.8;
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+  }
+
+  .profil-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .info-card {
+    border-left: 3px solid var(--gold);
+    padding-left: 1rem;
+  }
+
+  .info-card .label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+
+  .info-card .value {
+    font-size: 0.95rem;
+    color: var(--navy);
+    font-weight: 500;
+  }
+
+  .atouts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-top: 2rem;
+  }
+
+  .atout-tag {
+    background: var(--cream);
+    border: 1px solid var(--light);
+    color: var(--navy);
+    padding: 0.4rem 1rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  /* COMPETENCES */
+  #competences {
+    background: var(--navy);
+  }
+
+  #competences .section-title { color: var(--white); }
+
+  .competences-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .comp-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 2rem;
+    transition: all 0.3s;
+  }
+
+  .comp-card:hover {
+    background: rgba(201,168,76,0.08);
+    border-color: var(--gold);
+    transform: translateY(-4px);
+  }
+
+  .comp-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .comp-card h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+  }
+
+  .comp-items {
+    list-style: none;
+  }
+
+  .comp-items li {
+    color: rgba(232,227,218,0.7);
+    font-size: 0.85rem;
+    padding: 0.3rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .comp-level {
+    font-size: 0.7rem;
+    color: var(--gold);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  /* PROJETS */
+  #projets { background: var(--cream); }
+
+  .projets-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .projet-card {
+    background: var(--white);
+    overflow: hidden;
+    transition: all 0.3s;
+    box-shadow: 0 2px 20px rgba(15,31,61,0.06);
+  }
+
+  .projet-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 40px rgba(15,31,61,0.12);
+  }
+
+  .projet-banner {
+    height: 8px;
+    background: var(--gold);
+  }
+
+  .projet-card:nth-child(2) .projet-banner { background: var(--navy); }
+  .projet-card:nth-child(3) .projet-banner { background: #2d6a4f; }
+
+  .projet-content { padding: 2rem; }
+
+  .projet-tag {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 0.25rem 0.7rem;
+    margin-bottom: 1rem;
+  }
+
+  .projet-card:nth-child(2) .projet-tag {
+    color: var(--navy);
+    border-color: var(--navy);
+  }
+
+  .projet-card:nth-child(3) .projet-tag {
+    color: #2d6a4f;
+    border-color: #2d6a4f;
+  }
+
+  .projet-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+  }
+
+  .projet-subtitle {
+    font-size: 0.8rem;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 1rem;
+    letter-spacing: 0.05em;
+  }
+
+  .projet-desc {
+    font-size: 0.88rem;
+    color: var(--slate);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+  }
+
+  .projet-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .skill-pill {
+    background: var(--cream);
+    color: var(--navy);
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.3rem 0.7rem;
+    letter-spacing: 0.05em;
+  }
+
+  .projet-stats {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--light);
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .stat-label {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--slate);
+  }
+
+  /* FORMATION */
+  #formation {
+    background: var(--white);
+  }
+
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+    margin-top: 3rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold), var(--light));
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-left: 2.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2.5rem;
+    top: 0.4rem;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 3px solid var(--white);
+    box-shadow: 0 0 0 2px var(--gold);
+  }
+
+  .timeline-date {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+  }
+
+  .timeline-item h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--navy);
+    margin-bottom: 0.2rem;
+  }
+
+  .timeline-item .school {
+    font-size: 0.85rem;
+    color: var(--slate);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-item p {
+    font-size: 0.85rem;
+    color: var(--slate);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* CONTACT */
+  #contact {
+    background: var(--navy);
+    text-align: center;
+  }
+
+  #contact .section-title { color: var(--white); }
+  #contact .section-label { color: var(--gold); }
+
+  .contact-desc {
+    color: rgba(232,227,218,0.7);
+    font-size: 1rem;
+    line-height: 1.8;
+    max-width: 550px;
+    margin: 0 auto 3rem;
+    font-weight: 300;
+  }
+
+  .contact-cards {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+
+  .contact-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,168,76,0.25);
+    padding: 1.5rem 2rem;
+    text-align: left;
+    min-width: 220px;
+    transition: all 0.3s;
+  }
+
+  .contact-card:hover {
+    background: rgba(201,168,76,0.1);
+    border-color: var(--gold);
+  }
+
+  .contact-card .c-label {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+
+  .contact-card .c-value {
+    color: var(--white);
+    font-size: 0.9rem;
+    font-weight: 400;
+  }
+
+  .footer-line {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 2rem;
+    margin-top: 1rem;
+    color: rgba(232,227,218,0.3);
+    font-size: 0.8rem;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: all 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #profil { grid-template-columns: 1fr; gap: 2rem; }
+    .competences-grid, .projets-grid { grid-template-columns: 1fr; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 6rem 1.5rem 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">A.N</div>
+  <ul class="nav-links">
+    <li><a href="#profil">Profil</a></li>
+    <li><a href="#competences">Compétences</a></li>
+    <li><a href="#projets">Projets</a></li>
+    <li><a href="#formation">Formation</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="accueil">
+  <div class="hero-content">
+    <div class="hero-tag">Portfolio — Contrat d'apprentissage 2026</div>
+    <h1>Aymar<br><span>Nounawon</span></h1>
+    <p class="hero-desc">
+      Déterminé, rigoureux et orienté terrain, je suis étudiant en Bachelor Construction à BUILDERS Caen. Je recherche un contrat d'apprentissage de 12 mois à partir de septembre 2026 en tant qu'assistant conducteur de travaux — pour transformer mes acquis en compétences opérationnelles, apporter une vraie valeur ajoutée sur le chantier et poser les bases solides de mon parcours vers le cycle ingénieur.
+    </p>
+    <div class="hero-cta">
+      <a href="#projets" class="btn-primary">Voir mes projets</a>
+      <a href="#contact" class="btn-outline">Me contacter</a>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- PROFIL -->
+<section id="profil">
+  <div class="profil-text reveal">
+    <div class="section-label">Qui suis-je ?</div>
+    <h2 class="section-title">Mon profil</h2>
+    <div class="section-divider"></div>
+    <p>Étudiant en Bachelor Construction à BUILDERS École d'Ingénieurs de Caen, je me forme à la gestion et au pilotage de chantier avec un fort attrait pour le terrain. Mon objectif est d'intégrer le cycle ingénieur pour devenir ingénieur travaux.</p>
+    <p>Issu d'un parcours scientifique solide (classes préparatoires Mathématiques-Physiques à Cotonou), j'ai développé une rigueur analytique que j'applique aujourd'hui à des problématiques concrètes de construction : planification, gestion des risques, coordination des parties prenantes.</p>
+    <div class="atouts">
+      <span class="atout-tag">🎯 Organisé</span>
+      <span class="atout-tag">🔧 Rigoureux</span>
+      <span class="atout-tag">⚡ Adaptable</span>
+      <span class="atout-tag">🔍 Curieux</span>
+      <span class="atout-tag">🚀 Proactif</span>
+    </div>
+  </div>
+  <div class="profil-info reveal">
+    <div class="info-card">
+      <div class="label">Formation</div>
+      <div class="value">Bachelor Construction — BUILDERS Caen</div>
+    </div>
+    <div class="info-card">
+      <div class="label">Disponibilité</div>
+      <div class="value">Septembre 2026 — 12 mois</div>
+    </div>
+    <div class="info-card">
+      <div class="label">Poste recherché</div>
+      <div class="value">Assistant Conducteur de Travaux</div>
+    </div>
+    <div class="info-card">
+      <div class="label">Localisation</div>
+      <div class="value">Caen (14000) — Permis B</div>
+    </div>
+    <div class="info-card">
+      <div class="label">Langues</div>
+      <div class="value">Français (natif) · Anglais B1</div>
+    </div>
+    <div class="info-card">
+      <div class="label">Objectif</div>
+      <div class="value">Cycle Ingénieur → Ingénieur Travaux</div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPETENCES -->
+<section id="competences">
+  <div class="section-label">Savoir-faire</div>
+  <h2 class="section-title" style="color:white">Compétences</h2>
+  <div class="section-divider"></div>
+  <div class="competences-grid">
+    <div class="comp-card reveal">
+      <div class="comp-icon">🏗️</div>
+      <h3>Gestion de projet</h3>
+      <ul class="comp-items">
+        <li>Planification (Gantt) <span class="comp-level">Intermédiaire</span></li>
+        <li>Chemin critique <span class="comp-level">Intermédiaire</span></li>
+        <li>Gestion des risques <span class="comp-level">Intermédiaire</span></li>
+        <li>Suivi DPGF <span class="comp-level">Notions</span></li>
+        <li>Lecture de plans <span class="comp-level">Bonne maîtrise</span></li>
+      </ul>
+    </div>
+    <div class="comp-card reveal">
+      <div class="comp-icon">💻</div>
+      <h3>Logiciels & BIM</h3>
+      <ul class="comp-items">
+        <li>Allplan <span class="comp-level">Intermédiaire</span></li>
+        <li>Tekla Structures <span class="comp-level">Maîtrise partielle</span></li>
+        <li>Suite Microsoft Office <span class="comp-level">Bonne maîtrise</span></li>
+      </ul>
+    </div>
+    <div class="comp-card reveal">
+      <div class="comp-icon">🌿</div>
+      <h3>Construction durable</h3>
+      <ul class="comp-items">
+        <li>Matériaux biosourcés <span class="comp-level">Bonne maîtrise</span></li>
+        <li>Analyse du cycle de vie <span class="comp-level">Intermédiaire</span></li>
+        <li>Économie circulaire <span class="comp-level">Intermédiaire</span></li>
+        <li>RE2020 <span class="comp-level">Notions</span></li>
+        <li>Bilan carbone <span class="comp-level">Notions</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROJETS -->
+<section id="projets">
+  <div class="section-label">Réalisations académiques</div>
+  <h2 class="section-title">Mes projets</h2>
+  <div class="section-divider"></div>
+  <div class="projets-grid">
+
+    <!-- Projet 1 -->
+    <div class="projet-card reveal">
+      <div class="projet-banner"></div>
+      <div class="projet-content">
+        <span class="projet-tag">Gestion de chantier</span>
+        <h3>Réhabilitation de 38 logements collectifs</h3>
+        <div class="projet-subtitle">Projet LOGISSIA — BUILDERS Caen, 2025</div>
+        <div class="projet-stats">
+          <div class="stat">
+            <div class="stat-value">38</div>
+            <div class="stat-label">Logements</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">20</div>
+            <div class="stat-label">Mois de travaux</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">15</div>
+            <div class="stat-label">Contraintes gérées</div>
+          </div>
+        </div>
+        <p class="projet-desc">Pilotage complet d'un projet de réhabilitation lourde en milieu occupé pour le compte de LOGISSIA (Groupe ActionLogement). L'immeuble datant de 1976 (R+3, 38 logements T2/T3) présentait des pathologies critiques : présence d'amiante et de plomb, systèmes vétustes, non-conformités incendie.</p>
+        <p class="projet-desc" style="margin-top:0.8rem">Notre démarche a couvert : l'analyse critique des documents contractuels (plans d'exécution, DPGF, planning prévisionnel), la structuration d'un planning en 6 phases sur 20 mois (préparation, caves, enveloppe, intérieurs, parties communes, réception), l'identification de 15 contraintes majeures, la gestion d'un aléa bois (+10 semaines) avec re-phasage permettant de limiter le décalage à 4-6 semaines, et la mise en place d'un tableau de bord de suivi (avancement, budget, qualité, sécurité, satisfaction occupants). Objectif : certification NF Habitat et label BBC Rénovation.</p>
+        <div class="projet-tags">
+          <span class="skill-pill">Gantt</span>
+          <span class="skill-pill">Chemin critique</span>
+          <span class="skill-pill">Gestion des risques</span>
+          <span class="skill-pill">DPGF</span>
+          <span class="skill-pill">NF Habitat</span>
+          <span class="skill-pill">Milieu occupé</span>
+          <span class="skill-pill">Désamiantage</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Projet 2 -->
+    <div class="projet-card reveal">
+      <div class="projet-banner"></div>
+      <div class="projet-content">
+        <span class="projet-tag">Matériaux innovants</span>
+        <h3>Renaissance du PLM Alèdjo</h3>
+        <div class="projet-subtitle">Complexe hôtelier puits de carbone — Bénin, 2025</div>
+        <div class="projet-stats">
+          <div class="stat">
+            <div class="stat-value">250</div>
+            <div class="stat-label">Clés</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">20 750</div>
+            <div class="stat-label">m² STP</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">−119k</div>
+            <div class="stat-label">kg CO2 net</div>
+          </div>
+        </div>
+        <p class="projet-desc">Conception d'un complexe hôtelier all-inclusive de 250 clés (20 750 m² STP) sur le littoral béninois, avec l'ambition d'en faire le premier hôtel "puits de carbone" du Bénin, conçu pour durer 100 ans en milieu marin hostile (classe XS, salinité, humidité tropicale).</p>
+        <p class="projet-desc" style="margin-top:0.8rem">Trois contraintes majeures à concilier : le luxe, la résilience climatique et l'ambition écologique. Notre stratégie matériaux repose sur : le béton bas carbone LC3 (argile calcinée locale, −40% à −70% CO2 vs ciment traditionnel, 2 875 m³ pour les fondations), les Blocs de Terre Comprimée (BTC, 3 112 m³, impact carbone quasi nul) pour la superstructure, et la paille de riz compressée (5 810 m³) comme isolant à séquestration nette de carbone. L'ACV A1-A4 démontre un bilan net de −118 939,5 kg éq. CO2 : la séquestration dépasse les émissions, confirmant le statut de puits de carbone.</p>
+        <div class="projet-tags">
+          <span class="skill-pill">ACV</span>
+          <span class="skill-pill">Béton bas carbone</span>
+          <span class="skill-pill">BTC</span>
+          <span class="skill-pill">Bilan carbone</span>
+          <span class="skill-pill">Durabilité 100 ans</span>
+          <span class="skill-pill">Milieu marin</span>
+          <span class="skill-pill">LC3</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Projet 3 -->
+    <div class="projet-card reveal">
+      <div class="projet-banner"></div>
+      <div class="projet-content">
+        <span class="projet-tag">Construction durable</span>
+        <h3>Genêts — Maison normande durable</h3>
+        <div class="projet-subtitle">Habitat bioclimatique en zone littorale — 2025/2026</div>
+        <div class="projet-stats">
+          <div class="stat">
+            <div class="stat-value">6</div>
+            <div class="stat-label">Matériaux biosourcés</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">100+</div>
+            <div class="stat-label">Ans durabilité</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">RE2020</div>
+            <div class="stat-label">Conformité</div>
+          </div>
+        </div>
+        <p class="projet-desc">Conception d'une habitation durable à Genêts (Manche), au cœur de la baie du Mont-Saint-Michel, en réponse aux enjeux climatiques d'un site exceptionnel : humidité marine, vents violents, risques de submersion, sols variés. Travail en équipe de 3 (module DD&RS).</p>
+        <p class="projet-desc" style="margin-top:0.8rem">Le projet repose sur une sélection raisonnée de matériaux locaux et biosourcés : granite de Vire (fondations, >100 ans, résistance classe XS), ardoise naturelle normande (toiture, 80-120 ans), bardage bois normand (façades, stockage carbone), blocs de terre cuite (murs porteurs, inertie thermique), chanvre normand (isolation, bilan carbone négatif −110 kg CO2/m³, déphasage thermique 8-12h) et plancher mixte bois-béton (−30 à 50% de béton). L'ACV complète, l'intégration en économie circulaire (réemploi, upcycling), et la conformité RE2020 (labels HQE, Bâtiment biosourcé visés) structurent l'ensemble du projet.</p>
+        <div class="projet-tags">
+          <span class="skill-pill">Bioclimatique</span>
+          <span class="skill-pill">Chanvre</span>
+          <span class="skill-pill">Économie circulaire</span>
+          <span class="skill-pill">ACV</span>
+          <span class="skill-pill">HQE</span>
+          <span class="skill-pill">RE2020</span>
+          <span class="skill-pill">Matériaux locaux</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FORMATION -->
+<section id="formation">
+  <div class="section-label">Parcours</div>
+  <h2 class="section-title">Formation & Expérience</h2>
+  <div class="section-divider"></div>
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <div class="timeline-date">Sept. 2025 → Août 2027</div>
+      <h3>Bachelor Construction (en cours)</h3>
+      <div class="school">BUILDERS École d'Ingénieurs — Caen</div>
+      <p>Formation axée sur la gestion de chantier, la planification de projet gros œuvre, la sécurité et la coordination des équipes. Modules BIM, développement durable et pilotage de projet.</p>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-date">Sept. 2022 → Juin 2025</div>
+      <h3>Classes Préparatoires</h3>
+      <div class="school">Cycle Préparatoire Père Aupiais — Cotonou, Bénin</div>
+      <p>Mathématiques · Physiques · Sciences de l'Ingénieur. Formation rigoureuse développant l'analyse et la résolution de problèmes complexes.</p>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-date">Juin → Sept. 2023</div>
+      <h3>Stage découverte — Environnement technique</h3>
+      <div class="school">SLI Afrika — Cotonou, Bénin</div>
+      <p>Configuration et positionnement de balises GPS, paramétrage de systèmes embarqués (IoT). Développement de la rigueur technique et de la capacité à travailler en équipe sur des tâches terrain.</p>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-date">Sept. 2021 → Juin 2022</div>
+      <h3>Baccalauréat Scientifique</h3>
+      <div class="school">CS Saint Augustin — Cotonou, Bénin</div>
+      <p>Mention obtenue. Spécialité Sciences de la Vie et de la Terre.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Disponible dès sept. 2026</div>
+  <h2 class="section-title">Me contacter</h2>
+  <div class="section-divider" style="margin: 0 auto 2rem;"></div>
+  <p class="contact-desc">Je suis à la recherche d'un contrat d'apprentissage de 12 mois à partir de septembre 2026 en tant qu'assistant conducteur de travaux. N'hésitez pas à me contacter !</p>
+  <div class="contact-cards">
+    <div class="contact-card">
+      <div class="c-label">Email</div>
+      <div class="c-value">curtis.nounawon@builders-caen.fr</div>
+    </div>
+    <div class="contact-card">
+      <div class="c-label">Téléphone</div>
+      <div class="c-value">06 30 60 87 33</div>
+    </div>
+    <div class="contact-card">
+      <div class="c-label">Localisation</div>
+      <div class="c-value">Caen (14000) — Permis B</div>
+    </div>
+    <div class="contact-card">
+      <div class="c-label">LinkedIn</div>
+      <div class="c-value">@Curtis Aymar Nounawon</div>
+    </div>
+  </div>
+  <div class="footer-line">
+    © 2026 Aymar Nounawon — Portfolio Assistant Conducteur de Travaux
+  </div>
+</section>
+
+<script>
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, i * 100);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
